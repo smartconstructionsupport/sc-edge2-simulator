@@ -3604,7 +3604,7 @@ function appScreen(){
     return projHead() + `<div class="gdm"><div class="gdr"><span class="lab">Exporting destination</span>${seg("dest",[["usb","USB memory"],["sd","SD card"]])}</div>
       <div class="gdr"><span class="lab">Exporting data</span>${seg("what",[["pc","Point cloud data"],["acc","Accuracy check report"],["3d","3D accuracy check report"]])}</div>
       ${E.what==="pc"?`<div class="gdr"><span class="lab">Coordinate System to Transform</span><span class="selw sd"><select data-exp="cs">${["WGS84","Project Coordinate System"].map(o=>`<option ${E.cs===o?"selected":""}>${o}</option>`).join("")}</select></span></div>
-      <div class="gdr"><span class="lab">Point cloud format</span><span class="selw sd"><select data-exp="fmt">${["LAS"].map(o=>`<option ${E.fmt===o?"selected":""}>${o}</option>`).join("")}</select></span></div>`:""}
+      <div class="gdr"><span class="lab">Point cloud format</span><span class="selw sd"><select data-exp="fmt">${["LAS","TXT"].map(o=>`<option ${E.fmt===o?"selected":""}>${o}</option>`).join("")}</select></span></div>`:""}
       <p class="ct">Select the point cloud to be copied.</p>
       <table class="tbl"><thead><tr><th></th><th class="l">Generated data</th><th>Vertical accuracy check</th><th>3D accuracy check</th></tr></thead><tbody>
       ${G.length ? G.map((p,i)=>`<tr data-a="expSel:${i}"><td><i class="cb ${E.sel===i?"on":""}"></i></td><td class="l">${esc(p.name)}</td><td><span class="pill ${p.vres?"okp":""}">${p.vres?"Complete":"Incomplete"}</span></td><td><span class="pill ${p.r3d&&p.r3d.done?"okp":""}">${p.r3d&&p.r3d.done?"Complete":"Incomplete"}</span></td></tr>`).join("") : `<tr><td></td><td class="l" colspan="3">No generated data.</td></tr>`}</tbody></table>
